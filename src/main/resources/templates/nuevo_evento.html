@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Evento</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container mt-4">
+    <h1 class="text-primary">Nuevo Evento</h1>
+
+    <form th:action="@{/home/eventos/nuevo}" method="post">
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" class="form-control" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="aforoMaximo">Aforo Máximo</label>
+            <input type="number" id="aforoMaximo" name="aforoMaximo" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="precio">Precio</label>
+            <input type="number" id="precio" name="precio" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="fechaInicio">Fecha de Inicio</label>
+            <input type="date" id="fechaInicio" name="fechaInicio" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="tipo">Tipo de Evento</label>
+            <select id="tipo" name="tipo.idTipo" class="form-control" required>
+                <!-- Suponiendo que tienes tipos de eventos predefinidos -->
+                <option th:each="tipo : ${tipos}" th:value="${tipo.idTipo}" th:text="${tipo.nombre}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Crear Evento</button>
+    </form>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Eventos Destacados</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 class="text-primary">Eventos Destacados</h1>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Fecha Inicio</th>
+            <th>Aforo Máximo</th>
+            <th>Precio</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="evento : ${eventos}">
+            <td th:text="${evento.nombre}"></td>
+            <td th:text="${evento.descripcion}"></td>
+            <td th:text="${evento.fechaInicio}"></td>
+            <td th:text="${evento.aforoMaximo}"></td>
+            <td th:text="${evento.precio}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

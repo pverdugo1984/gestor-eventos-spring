@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Eventos Activos</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+
+<!-- Barra de navegación -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+        <!-- Menú de la izquierda -->
+        <div class="navbar-nav">
+            <a class="nav-item nav-link" href="/home/usuarios">Usuarios</a>
+            <a class="nav-item nav-link" href="/home/perfiles">Perfiles</a>
+            <a class="nav-item nav-link" href="/home/tipos">Tipo de Evento</a>
+
+            <!-- Dropdown de Eventos -->
+            <div class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="eventosDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Eventos
+                </a>
+                <div class="dropdown-menu" aria-labelledby="eventosDropdown">
+                    <a class="dropdown-item" href="/home/eventos/destacados">Destacados</a>
+                    <a class="dropdown-item" href="/home/eventos/cancelados">Cancelados</a>
+                    <a class="dropdown-item" href="/home/eventos/terminados">Terminados</a>
+                    <a class="dropdown-item" href="/home/eventos/activos">Activos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú de la derecha -->
+        <div class="ml-auto">
+            <a class="btn btn-outline-primary" href="/login">Iniciar Sesión</a>
+            <a class="btn btn-outline-success" href="/registro">Registro</a>
+            <a class="btn btn-outline-danger" href="/logout">Cerrar Sesión</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Contenedor principal -->
+<div class="container mt-4">
+    <h1 class="text-primary">Eventos</h1>
+
+    <!-- Botón Nuevo Evento -->
+    <a href="/home/nuevo" class="btn btn-success mb-3">Nuevo Evento</a>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Fecha Inicio</th>
+            <th>Aforo Máximo</th>
+            <th>Precio</th>
+            <th>Opciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="evento : ${eventos}">
+            <td th:text="${evento.nombre}"></td>
+            <td th:text="${evento.descripcion}"></td>
+            <td th:text="${evento.fechaInicio}"></td>
+            <td th:text="${evento.aforoMaximo}"></td>
+            <td th:text="${evento.precio}"></td>
+            <td>
+                <a th:href="@{/home/eventos/detalle/{id}(id=${evento.idEvento})}" class="btn btn-info">Detalle</a>
+                <a th:href="@{/home/eventos/editar/{id}(id=${evento.idEvento})}" class="btn btn-warning">Editar</a>
+                <form th:action="@{/home/eventos/cancelar/{id}(id=${evento.idEvento})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-danger">Cancelar</button>
+                </form>
+                <form th:action="@{/home/eventos/eliminar/{id}(id=${evento.idEvento})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-dark">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Scripts de Bootstrap para el menú desplegable -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

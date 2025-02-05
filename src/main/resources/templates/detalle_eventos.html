@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle Evento</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="text-info">Detalle del Evento</h1>
+    <p><strong>Nombre:</strong> <span th:text="${evento.nombre}"></span></p>
+    <p><strong>Descripción:</strong> <span th:text="${evento.descripcion}"></span></p>
+    <p><strong>Fecha de Inicio:</strong> <span th:text="${evento.fechaInicio}"></span></p>
+    <a href="/home" class="btn btn-secondary">Volver</a>
+</div>
+</body>
+</html>

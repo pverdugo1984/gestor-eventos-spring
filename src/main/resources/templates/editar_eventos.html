@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Evento</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="text-warning">Editar Evento</h1>
+    <form th:action="@{/eventos/editar}" method="post">
+        <input type="hidden" name="idEvento" th:value="${evento.idEvento}">
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" th:value="${evento.nombre}" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" class="form-control" required th:text="${evento.descripcion}"></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+    </form>
+</div>
+</body>
+</html>
