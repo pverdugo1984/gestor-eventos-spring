@@ -3,14 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <title>Detalle Evento</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
 </head>
 <body>
 <div class="container mt-4">
-    <h1 class="text-info">Detalle del Evento</h1>
-    <p><strong>Nombre:</strong> <span th:text="${evento.nombre}"></span></p>
-    <p><strong>Descripción:</strong> <span th:text="${evento.descripcion}"></span></p>
-    <p><strong>Fecha de Inicio:</strong> <span th:text="${evento.fechaInicio}"></span></p>
-    <a href="/home" class="btn btn-secondary">Volver</a>
+    <h1 class="text-primary">Detalle del Evento</h1>
+    <table class="table table-bordered">
+        <tbody>
+        <tr>
+            <th>Nombre</th>
+            <td th:text="${evento.nombre}"></td>
+        </tr>
+        <tr>
+            <th>Descripción</th>
+            <td th:text="${evento.descripcion}"></td>
+        </tr>
+        <tr>
+            <th>Fecha de Inicio</th>
+            <!--<td th:text="${evento.fechaInicio}"></td>-->
+        </tr>
+        <tr>
+            <th>Fecha de Fin</th>
+            <!--<td th:text="${evento.fechaFin}"></td>-->
+        </tr>
+        <tr>
+            <th>Mínimo Asistencia</th>
+            <!--<td th:text="${evento.minimoAsistencia}"></td>-->
+        </tr>
+        </tbody>
+    </table>
+
+    <!--<div class="d-flex justify-content-between">
+        <a href="/homeUsuarios" class="btn btn-secondary">Volver</a>
+        <a th:if="${evento != null and evento.id != null}"
+           th:href="@{/evento/reservar/{id}(id=${evento.id})}"
+           class="btn btn-success">Reservar Evento</a>
+    </div>-->
 </div>
 </body>
 </html>

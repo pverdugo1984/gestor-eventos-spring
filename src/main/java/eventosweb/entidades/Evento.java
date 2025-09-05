@@ -45,7 +45,7 @@ public class Evento implements Serializable {
     private Date fechaInicio;
 
     @Column(name = "MINIMO_ASISTENCIA")
-    private int minimoAsistencia = 0;
+    private Integer minimoAsistencia = 0;
 
     @Column(name = "NOMBRE")
     private String nombre;
@@ -59,7 +59,6 @@ public class Evento implements Serializable {
     @ManyToOne
     @JoinColumn(name = "ID_TIPO")
     private Tipo tipo;
-
 
     public String getEstado() {
         return estado;
@@ -88,6 +87,7 @@ public class Evento implements Serializable {
     public void setEstado(String estado) {
         this.estado = estado;
     }
+
     public BigDecimal getPrecio() {
         return precio;
     }

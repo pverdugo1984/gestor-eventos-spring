@@ -49,15 +49,18 @@ public class HomeController {
     @GetMapping("/nuevo")
     public String mostrarFormularioNuevoEvento(Model model) {
         model.addAttribute("evento", new Evento());
-        return "nuevo_evento"; // Asegúrate de que este es el nombre correcto del archivo HTML
+        return "nuevo_evento";
     }
 
     // Guardar nuevo evento
     @PostMapping("/nuevo")
     public String guardarEvento(@ModelAttribute Evento evento) {
-        evento.setEstado("Activo");  // Establecemos un estado por defecto
-        eventoDao.insertUno(evento);  // Guardamos el evento
-        return "redirect:/home";  // Redirige a la página principal después de crear el evento
+        System.out.println("Guardando evento: " + evento);
+
+        evento.setEstado("Activo");
+        eventoDao.insertUno(evento);
+
+        return "redirect:/home";
     }
 
     // Listado de usuarios
@@ -81,7 +84,7 @@ public class HomeController {
     public String listarTiposEvento(Model model) {
         List<Tipo> tiposEvento = tipoDao.buscarTodos();
         model.addAttribute("tiposEvento", tiposEvento);
-        return "tipos_evento"; // Esto se traduce en "tipos_evento.html"
+        return "tipos_evento";
     }
 
     // Listado de eventos destacados
@@ -89,7 +92,7 @@ public class HomeController {
     public String listarEventosDestacados(Model model) {
         List<Evento> eventosDestacados = eventoDao.buscarPorEstado("Destacado");
         model.addAttribute("eventos", eventosDestacados);
-        return "eventos_destacados";  // Asegúrate de que esta vista exista
+        return "eventos_destacados";
     }
 
     // Listado de eventos cancelados
@@ -97,7 +100,7 @@ public class HomeController {
     public String listarEventosCancelados(Model model) {
         List<Evento> eventosCancelados = eventoDao.buscarPorEstado("Cancelado");
         model.addAttribute("eventos", eventosCancelados);
-        return "eventos_cancelados";  // Asegúrate de que esta vista exista
+        return "eventos_cancelados";
     }
 
     // Listado de eventos terminados
@@ -105,24 +108,25 @@ public class HomeController {
     public String listarEventosTerminados(Model model) {
         List<Evento> eventosTerminados = eventoDao.buscarPorEstado("Terminado");
         model.addAttribute("eventos", eventosTerminados);
-        return "eventos_terminados";  // Asegúrate de que esta vista exista
+        return "eventos_terminados";
     }
 
     // Formulario para crear un nuevo tipo de evento
     @GetMapping("/tipos/nuevo")
     public String mostrarFormularioNuevoTipo(Model model) {
-        model.addAttribute("tipo", new Tipo());  // Crear un nuevo objeto de tipo vacío
-        return "nuevo_evento";  // Nombre de la vista para el formulario
+        model.addAttribute("tipo", new Tipo());
+        return "nuevo_evento";
     }
 
     // Detalles del evento
     @GetMapping("/eventos/detalle/{id}")
     public String detalleEvento(@PathVariable Integer id, Model model) {
-        Evento evento = eventoDao.buscarUno(id); // Usar eventoDao en lugar de eventoRepository
+        Evento evento = eventoDao.buscarUno(id);
         if (evento != null) {
             model.addAttribute("evento", evento);
             return "detalle_eventos";
         } else {
+            model.addAttribute("error", "El evento no fue encontrado.");
             return "evento_no_encontrado";
         }
     }
@@ -130,7 +134,7 @@ public class HomeController {
     // Formulario para editar un evento
     @GetMapping("/eventos/editar/{id}")
     public String editarEvento(@PathVariable Integer id, Model model) {
-        Evento evento = eventoDao.buscarUno(id); // Usar eventoDao en lugar de eventoRepository
+        Evento evento = eventoDao.buscarUno(id);
         if (evento != null) {
             model.addAttribute("evento", evento);
             return "editar_eventos";

@@ -30,7 +30,7 @@
             </div>
         </div>
 
-        <!-- Menú de la derecha -->
+        <!-- Menu de la derecha -->
         <div class="ml-auto">
             <a class="btn btn-outline-primary" href="/login">Iniciar Sesión</a>
             <a class="btn btn-outline-success" href="/registro">Registro</a>
@@ -43,7 +43,7 @@
 <div class="container mt-4">
     <h1 class="text-primary">Eventos</h1>
 
-    <!-- Botón Nuevo Evento -->
+    <!-- Boton Nuevo Evento -->
     <a href="/home/nuevo" class="btn btn-success mb-3">Nuevo Evento</a>
 
     <table class="table table-striped">
@@ -65,14 +65,16 @@
             <td th:text="${evento.aforoMaximo}"></td>
             <td th:text="${evento.precio}"></td>
             <td>
-                <a th:href="@{/home/eventos/detalle/{id}(id=${evento.idEvento})}" class="btn btn-info">Detalle</a>
-                <a th:href="@{/home/eventos/editar/{id}(id=${evento.idEvento})}" class="btn btn-warning">Editar</a>
-                <form th:action="@{/home/eventos/cancelar/{id}(id=${evento.idEvento})}" method="post" style="display:inline;">
-                    <button type="submit" class="btn btn-danger">Cancelar</button>
-                </form>
-                <form th:action="@{/home/eventos/eliminar/{id}(id=${evento.idEvento})}" method="post" style="display:inline;">
-                    <button type="submit" class="btn btn-dark">Eliminar</button>
-                </form>
+                <div class="btn-group">
+                    <a th:href="@{/home/eventos/detalle/{id}(id=${evento.idEvento})}" class="btn btn-info">Detalle</a>
+                    <a th:href="@{/home/eventos/editar/{id}(id=${evento.idEvento})}" class="btn btn-warning">Editar</a>
+                    <form th:action="@{/home/eventos/cancelar/{id}(id=${evento.idEvento})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger">Cancelar</button>
+                    </form>
+                    <form th:action="@{/home/eventos/eliminar/{id}(id=${evento.idEvento})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-dark">Eliminar</button>
+                    </form>
+                </div>
             </td>
         </tr>
         </tbody>

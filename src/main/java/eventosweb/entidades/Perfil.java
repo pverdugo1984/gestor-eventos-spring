@@ -5,7 +5,7 @@ import java.io.Serializable;
 import java.util.Objects;
 
 @Entity
-@Table(name = "perfiles") // Asegúrate de que coincide con el nombre real de la tabla en la BD
+@Table(name = "perfiles")
 public class Perfil implements Serializable {
     private static final long serialVersionUID = 1L;
 

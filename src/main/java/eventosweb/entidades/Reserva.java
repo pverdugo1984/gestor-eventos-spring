@@ -22,12 +22,12 @@ public class Reserva implements Serializable {
     @Column(name="PRECIO_VENTA")
     private BigDecimal precioVenta;
 
-    //uni-directional many-to-one association to Evento
+
     @ManyToOne
     @JoinColumn(name="ID_EVENTO")
     private Evento evento;
 
-    //uni-directional many-to-one association to Usuario
+
     @ManyToOne
     @JoinColumn(name="USERNAME")
     private Usuario usuario;

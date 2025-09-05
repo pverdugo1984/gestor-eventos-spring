@@ -10,7 +10,6 @@ import java.util.List;
 public class Usuario implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    // Primary key
     @Id
     @Column(name = "USERNAME", nullable = false, length = 50)
     private String username;
@@ -34,7 +33,7 @@ public class Usuario implements Serializable {
     @Column(name = "PASSWORD", nullable = false, length = 150)
     private String password;
 
-    // Relación bidireccional Many-to-Many con Perfil
+
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinTable(
             name = "usuario_perfiles",
@@ -43,11 +42,11 @@ public class Usuario implements Serializable {
     )
     private List<Perfil> perfiles;
 
-    // Constructor vacío
+
     public Usuario() {
     }
 
-    // Constructor con parámetros
+
     public Usuario(String username, String nombre, String apellidos, String direccion, int enabled, Date fechaRegistro, String password, List<Perfil> perfiles) {
         this.username = username;
         this.nombre = nombre;
@@ -59,7 +58,7 @@ public class Usuario implements Serializable {
         this.perfiles = perfiles;
     }
 
-    // Getters y Setters
+
     public String getUsername() {
         return username;
     }

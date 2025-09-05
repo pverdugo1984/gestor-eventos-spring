@@ -7,10 +7,10 @@
 </head>
 <body>
 
-<!-- Barra de navegación -->
+<!-- Barra de navegacion -->
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container">
-        <!-- Menú de la izquierda -->
+        <!-- Menu de la izquierda -->
         <div class="navbar-nav">
             <!-- Dropdown de Eventos -->
             <div class="nav-item dropdown">
@@ -37,7 +37,7 @@
             </div>
         </div>
 
-        <!-- Menú de la derecha -->
+        <!-- Menu de la derecha -->
         <div class="ml-auto">
             <a class="btn btn-outline-primary" href="/login">Iniciar Sesión</a>
             <a class="btn btn-outline-success" href="/registro">Registro</a>
@@ -50,7 +50,7 @@
 <div class="container mt-4">
     <h1 class="text-primary">Eventos</h1>
 
-    <!-- Botón Nuevo Evento -->
+    <!-- Boton Nuevo Evento -->
     <a sec:authorize="hasRole('USER')" href="/homeUsuarios/reservas" class="btn btn-success mb-3">Mis reservas</a>
 
     <table class="table table-striped">

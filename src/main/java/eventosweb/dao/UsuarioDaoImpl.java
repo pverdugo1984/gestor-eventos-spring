@@ -41,7 +41,7 @@ public class UsuarioDaoImpl implements UsuarioDao {
     }
 
     @Override
-    public int deleteUno(String username) {  // ✅ Ahora usa String
+    public int deleteUno(String username) {
         try {
             usrepo.deleteById(username);
             return 1;
